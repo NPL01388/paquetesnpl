@@ -1,196 +1,429 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e2b63">
-<title>NPL Logística S.A.S. | Gestión de paquetes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Ruta Clara · Paquetería</title>
 <style>
-:root{--navy:#0e2b63;--blue:#0d55e8;--blue2:#2f75f5;--bg:#f4f7fb;--white:#fff;--text:#18243a;--muted:#718096;--line:#e4eaf2;--green:#16834a;--orange:#d97706;--red:#c0392b;--shadow:0 8px 30px #0e2b6310}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78a9ff;outline-offset:2px}
-#welcome{position:fixed;inset:0;background:#fff;z-index:1000;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}#welcome.hide{opacity:0;visibility:hidden}.welcome-inner{max-width:360px}.welcome-logo{width:min(78vw,330px);height:190px;object-fit:contain}.welcome-title{color:var(--navy);font-weight:800;font-size:20px;margin:18px 0 6px}.loader{height:4px;width:180px;background:#e9eef7;border-radius:9px;margin:22px auto;overflow:hidden}.loader:after{content:"";display:block;height:100%;width:45%;background:var(--blue);border-radius:9px;animation:load 1.1s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
-.app{min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.topbar{background:var(--navy);color:white;padding:13px max(16px,calc((100vw - 1100px)/2));display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #071b3d20}.brand-logo{width:48px;height:44px;object-fit:contain;background:white;border-radius:9px;padding:3px}.brand{min-width:0;flex:1}.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{display:block;color:#cbd8f1;font-size:12px}.top-actions{display:flex;gap:8px}.icon-btn{width:40px;height:40px;border-radius:12px;background:#ffffff16;color:white;display:grid;place-items:center}.icon-btn svg{width:21px;height:21px}
-main{max-width:1100px;margin:auto;padding:20px 16px 28px}.page{display:none}.page.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.heading h1{font-size:24px;margin:0;color:var(--navy)}.heading p{margin:5px 0 0;color:var(--muted)}.primary,.secondary,.danger,.soft{border-radius:12px;padding:11px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--blue);color:#fff}.secondary{background:#e8efff;color:var(--navy)}.soft{background:#f0f4fa;color:#34445c}.danger{background:#fff0ee;color:var(--red)}.primary svg,.secondary svg,.soft svg,.danger svg{width:18px;height:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}.stat .label{color:var(--muted);font-size:12px;font-weight:650}.stat .num{font-size:27px;font-weight:800;color:var(--navy);margin-top:4px}.stat .hint{font-size:11px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);margin-bottom:16px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}.panel-title h2{font-size:17px;margin:0;color:var(--navy)}.search-row{display:flex;gap:10px;flex-wrap:wrap}.searchbox{position:relative;flex:1;min-width:180px}.searchbox svg{position:absolute;left:13px;top:13px;width:18px;color:#8a98ad}.searchbox input{padding-left:40px}.field{width:100%;border:1px solid #dbe3ee;border-radius:11px;background:#fff;padding:11px 12px;color:var(--text);min-height:44px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid var(--line);background:white;color:#516078;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}.chip.active{background:var(--navy);border-color:var(--navy);color:white}.package-list{display:grid;gap:10px}.package{border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:#fff}.check{width:20px;height:20px;margin-top:3px;accent-color:var(--blue)}.pkg-title{font-weight:800;color:var(--navy);word-break:break-word}.pkg-sub{font-size:12px;color:var(--muted);margin-top:3px}.pkg-address{font-size:13px;margin-top:7px}.pkg-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.badge{font-size:11px;font-weight:800;border-radius:999px;padding:4px 8px;background:#edf2f8;color:#526176}.badge.pending{background:#fff5df;color:#9b6200}.badge.delivery{background:#eaf1ff;color:#1554bb}.badge.delivered{background:#e7f7ed;color:#167445}.badge.issue{background:#fff0ee;color:#b23b2d}.pkg-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.small-btn{padding:8px 10px;border-radius:9px;background:#edf3ff;color:var(--navy);font-weight:750;font-size:12px}.empty{text-align:center;color:var(--muted);padding:35px 15px}.empty svg{width:38px;height:38px;color:#a7b6ca;margin-bottom:8px}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0e2b6309}.navitem{background:transparent;color:#8793a6;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;border-radius:10px;font-size:10px;font-weight:750}.navitem svg{width:22px;height:22px}.navitem.active{color:var(--blue);background:#eff5ff}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgroup{display:flex;flex-direction:column;gap:6px}.formgroup label{font-size:12px;font-weight:800;color:#526078}.formgroup.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.dropzone{border:1.5px dashed #b8c8df;background:#f8fbff;border-radius:14px;padding:20px;text-align:center}.dropzone svg{width:34px;height:34px;color:var(--blue)}.dropzone p{margin:8px 0;color:#65748b;font-size:13px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:#718096;font-size:11px;text-transform:uppercase;letter-spacing:.4px}.notice{padding:12px;border-radius:12px;background:#eef5ff;color:#254b86;font-size:13px;margin-bottom:14px}.modal{position:fixed;inset:0;z-index:60;background:#071a36a8;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal.open{display:flex}.modal-card{background:white;width:min(100%,600px);max-height:92vh;overflow:auto;border-radius:20px;padding:18px;box-shadow:0 20px 60px #0003}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.modal-head h2{margin:0;color:var(--navy);font-size:19px}.close{background:#edf2f8;border-radius:10px;width:36px;height:36px;color:#44536b;font-size:20px}.signature{border:1px solid #ccd7e6;border-radius:12px;width:100%;height:160px;touch-action:none;background:#fff;display:block}.sig-actions{display:flex;justify-content:space-between;align-items:center;margin:7px 0 14px;font-size:12px;color:var(--muted)}.toast{position:fixed;z-index:90;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#14243d;color:white;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px #0002;display:none;max-width:90%;font-size:13px}.toast.show{display:block}.scanvideo{width:100%;border-radius:12px;background:#111;max-height:280px;object-fit:cover}.footer-note{text-align:center;color:#9aa6b7;font-size:11px;padding:12px}
-@media(min-width:760px){.app{padding-bottom:24px}.bottomnav{position:sticky;top:auto;bottom:0;max-width:1100px;margin:0 auto;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:8px;grid-template-columns:repeat(5,1fr)}.navitem{flex-direction:row;justify-content:center;font-size:13px;gap:8px}.navitem svg{width:19px;height:19px}.modal{align-items:center}.stats{gap:16px}.stat{padding:18px}.package{padding:16px}}
-@media(max-width:560px){main{padding:16px 12px}.heading{align-items:center}.heading h1{font-size:21px}.heading p{font-size:12px}.heading>.primary{padding:10px;font-size:12px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px}.stat .num{font-size:24px}.panel{padding:13px;border-radius:15px}.package{grid-template-columns:auto 1fr;gap:9px}.pkg-actions{grid-column:2;justify-content:flex-start}.formgrid{grid-template-columns:1fr}.formgroup.full{grid-column:auto}.form-actions>*{flex:1}.topbar{padding:10px 12px}.brand-logo{width:43px;height:40px}.brand strong{font-size:14px}.brand small{font-size:11px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--navy:#102a43;--ink:#17324d;--muted:#718096;--line:#e6edf2;--bg:#f5f8fa;--teal:#0f9b8e;--pale:#e8f6f3;--orange:#ffb45b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}
+.hidden{display:none!important}
+.loading{position:fixed;inset:0;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:5}
+.loading strong{font:800 24px Manrope}
+.loading span{color:#b8cad8}
+.loader-mark,.brand-icon{display:grid;place-items:center;background:#e6f7f2;color:#087f73;border-radius:14px;width:54px;height:54px;font:800 16px Manrope;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);opacity:.8}}
+.app{min-height:100vh}
+.sidebar{background:var(--navy);color:#d8e3eb;width:248px;position:fixed;inset:0 auto 0 0;padding:27px 18px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 5px 30px;color:#fff;font:700 15px Manrope}
+.brand-icon{width:40px;height:40px;border-radius:12px}
+.brand small,.profile small{display:block;color:#94aabd;font:400 11px 'DM Sans';margin-top:3px}
+.profile{display:flex;align-items:center;gap:11px;padding:15px 9px;border-top:1px solid #2b435a;border-bottom:1px solid #2b435a;color:#fff}
+.avatar{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#d8f1eb;color:#087f73;font-weight:700}
+.sidebar nav{display:grid;gap:7px;margin-top:25px}
+.nav{border:0;color:#aebfcb;background:transparent;text-align:left;padding:12px 13px;border-radius:9px;font-size:18px;cursor:pointer}
+.nav span{font:500 13px 'DM Sans';margin-left:10px}
+.nav.active,.nav:hover{background:#24435e;color:white}
+.side-bottom{margin-top:auto;font-size:11px;color:#91a8b9;line-height:1.8}
+.online-dot{display:inline-block;background:#56d5a5;border-radius:50%;width:7px;height:7px;margin-right:7px}
+.logout{display:block;border:0;background:none;color:#ccd7e0;padding:12px 0 0;cursor:pointer;font:inherit}
+.main{margin-left:248px;padding:31px 43px 60px;max-width:1500px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.eyebrow{font-size:10px;letter-spacing:1.25px;font-weight:700;color:#8a9bab;margin:0 0 7px}
+h1,h2,p{margin-top:0}
+h1{font:800 26px Manrope;margin-bottom:0}
+h2{font:700 21px Manrope;margin-bottom:0}
+.header-actions{display:flex;gap:9px}
+.button{border:0;border-radius:8px;padding:11px 15px;font:600 12px 'DM Sans';cursor:pointer}
+.primary{background:var(--teal);color:white}
+.primary:hover{background:#087f73}
+.secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+.file-button{position:relative;overflow:hidden}
+.file-button input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.welcome{min-height:180px;background:linear-gradient(110deg,#0d746d,#168e81);color:white;border-radius:13px;padding:28px 33px;position:relative;overflow:hidden}
+.welcome h2{font-size:23px;margin-bottom:8px}
+.welcome p:not(.eyebrow){color:#d5f0ea;margin-bottom:0;font-size:13px}
+.eyebrow.light{color:#b9e9dd}
+.welcome-art{position:absolute;right:56px;top:24px;border:1px solid #ffffff4a;border-radius:50%;width:133px;height:133px;display:grid;place-items:center;font-size:65px;color:#c1eee3;background:#ffffff14}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0 30px}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;padding:17px}
+.stat span,.stat small{display:block;color:var(--muted);font-size:11px}
+.stat b{font:800 27px Manrope;display:block;margin:7px 0 3px;color:var(--navy)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 0 14px}
+.section-head h2{font-size:19px}
+.text-button{background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer}
+.route-list,.package-list{display:grid;gap:9px}
+.route-row,.package-card{background:white;border:1px solid var(--line);border-radius:10px;padding:14px 17px;display:flex;align-items:center;gap:14px}
+.route-row{cursor:pointer}
+.route-row:hover{border-color:#a9dcd4}
+.route-pin{width:34px;height:34px;background:var(--pale);color:var(--teal);border-radius:9px;display:grid;place-items:center}
+.route-main,.package-main{flex:1}
+.route-main b,.package-main b{font-size:13px}
+.route-main small,.package-main small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.count{background:#f0f4f6;border-radius:16px;padding:5px 10px;font-size:11px;color:#506477}
+.toolbar{display:flex;gap:9px;margin:16px 0}
+.toolbar input{flex:1;min-width:180px}
+.toolbar input,.toolbar select,.dialog input,.dialog select{border:1px solid #dce5eb;border-radius:7px;padding:10px 11px;background:#fff;color:var(--ink);font:12px 'DM Sans';outline:none}
+.toolbar input:focus,.dialog input:focus{border-color:#56b9ad}
+.package-card{padding:13px}
+.guide{font:700 12px Manrope;color:var(--navy)}
+.pill{border-radius:15px;background:#fff3e2;color:#a65a12;font-size:10px;padding:5px 8px}
+.pill.done{color:#087f73;background:#e4f5ef}
+.small-btn{background:#e6f6f2;border:0;color:#087f73;border-radius:7px;padding:8px 10px;font:600 11px 'DM Sans';cursor:pointer}
+.small-btn:disabled{background:#f0f3f5;color:#8a9bab}
+.empty{padding:28px;text-align:center;background:white;border:1px dashed #ced9e0;border-radius:10px;color:var(--muted)}
+.hint{color:#8a9bab;font-size:11px;margin-top:12px}
+.modal{position:fixed;inset:0;z-index:8;background:#12283e9c;display:grid;place-items:center;padding:20px}
+.dialog{width:min(490px,100%);max-height:92vh;overflow:auto;background:white;border-radius:14px;padding:27px;box-shadow:0 20px 70px #0a263633}
+.dialog-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:20px}
+.dialog h2{font-size:21px;margin-bottom:5px}
+.dialog-top p:not(.eyebrow){font-size:12px;color:var(--muted);margin:0}
+.dialog-icon{color:var(--teal);font-size:25px}
+.dialog label{display:grid;gap:6px;font-size:11px;font-weight:600;margin:13px 0}
+.dialog label input,.dialog label select{width:100%}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid label:nth-last-child(1){grid-column:span 2}
+.full{width:100%;padding:12px}
+.close{border:0;background:#f1f5f6;border-radius:50%;font-size:20px;width:30px;height:30px;cursor:pointer}
+.notice{background:#eef7f5;color:#34736e;padding:11px;border-radius:7px;font-size:11px;line-height:1.5;margin:15px 0}
+.photo-field{border:1px dashed #b8c9d1;background:#f8fafb;border-radius:9px;padding:14px;margin:10px 0}
+.photo-field label{margin:0}
+.photo-field img{max-width:100%;max-height:160px;border-radius:6px;margin-top:10px}
+.toast{position:fixed;bottom:25px;right:25px;background:var(--navy);color:white;padding:13px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.show{opacity:1}
+@media(max-width:850px){.sidebar{width:68px;padding:18px 9px}.brand{padding:0 4px 24px}.brand>div+div,.profile>div+div,.nav span,.side-bottom{display:none}.profile{padding:12px 4px}.main{margin-left:68px;padding:24px 20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.main{padding:19px 13px}.header-actions{gap:5px}.header-actions .button{padding:10px;font-size:10px}.welcome{padding:23px}.welcome-art{right:-20px;opacity:.3}.toolbar{flex-wrap:wrap}.toolbar input{flex-basis:100%}.form-grid{grid-template-columns:1fr}.form-grid label:nth-last-child(1){grid-column:auto}}
 </style>
 </head>
 <body>
-<div id="welcome" aria-label="Bienvenida">
-  <div class="welcome-inner">
-    <img class="welcome-logo" src="logo2.png" alt="NPL Logística">
-    <div class="welcome-title">Bienvenido a NPL Logística S.A.S.</div>
-    <div style="color:#728096;font-size:13px">Llevando felicidad</div>
-    <div class="loader" aria-hidden="true"></div>
-  </div>
-</div>
-<div class="app">
-<header class="topbar">
-  <img class="brand-logo" src="logo1.png" alt="Logo NPL" onerror="this.style.display='none'">
-  <div class="brand"><strong>NPL LOGÍSTICA S.A.S.</strong><small>Llevando felicidad</small></div>
-  <div class="top-actions">
-    <button class="icon-btn" id="exportTop" title="Exportar respaldo" aria-label="Exportar respaldo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg></button>
-  </div>
-</header>
-<main>
-<section class="page active" id="page-home">
-  <div class="heading"><div><h1>Inicio</h1><p>Resumen de recogidas y entregas</p></div><button class="primary" data-open="packageModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nuevo paquete</button></div>
+<div id="loading" class="loading"><div class="loader-mark">RC</div><strong>Ruta Clara</strong><span>Preparando tu operación…</span></div>
+<div id="app" class="app hidden">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">RC</div><div><b>Ruta Clara</b><small>Control de paquetería</small></div></div>
+  <div class="profile"><div class="avatar" id="avatar">?</div><div><b id="userName">Usuario</b><small id="userRole">Rol</small></div></div>
+  <nav><button class="nav active" data-view="dashboard">▦ <span>Resumen</span></button><button class="nav" data-view="packages">▤ <span>Paquetes</span></button><button class="nav" data-view="deliveries">✓ <span>Entregas</span></button></nav>
+  <div class="side-bottom"><span class="online-dot"></span> Datos guardados en este dispositivo<button id="logout" class="logout">Cambiar usuario</button></div>
+</aside>
+<main class="main">
+<header><div><p class="eyebrow">OPERACIÓN DIARIA</p><h1 id="pageTitle">Resumen</h1></div><div class="header-actions"><label class="button secondary file-button">↑ Cargar CSV<input type="file" id="importFile" accept=".csv,text/csv"></label><button class="button primary" id="addBtn">＋ Nuevo paquete</button></div></header>
+<section id="dashboardView" class="view">
+  <div class="welcome"><div><p class="eyebrow light">PANEL DE CONTROL</p><h2>Que no se quede ningún paquete atrás.</h2><p>Organiza la ruta por barrio, revisa lo pendiente y registra cada entrega.</p></div><div class="welcome-art">✦</div></div>
   <div class="stats">
-    <div class="stat"><div class="label">TOTAL PAQUETES</div><div class="num" id="statTotal">0</div><div class="hint">Registrados</div></div>
-    <div class="stat"><div class="label">PENDIENTES</div><div class="num" id="statPending">0</div><div class="hint">Por gestionar</div></div>
-    <div class="stat"><div class="label">EN REPARTO</div><div class="num" id="statDelivery">0</div><div class="hint">En ruta</div></div>
-    <div class="stat"><div class="label">ENTREGADOS</div><div class="num" id="statDelivered">0</div><div class="hint">Cierre confirmado</div></div>
+    <article class="stat"><span>Paquetes registrados</span><b id="statTotal">0</b><small>En el sistema</small></article>
+    <article class="stat"><span>Pendientes</span><b id="statPending">0</b><small>Por entregar</small></article>
+    <article class="stat"><span>Entregados</span><b id="statDelivered">0</b><small>Con evidencia</small></article>
+    <article class="stat"><span>Barrios en ruta</span><b id="statNeighborhoods">0</b><small>Con paquetes pendientes</small></article>
   </div>
-  <div class="panel">
-    <div class="panel-title"><h2>Paquetes recientes</h2><button class="secondary" data-page="packages">Ver todos</button></div>
-    <div class="package-list" id="recentList"></div>
-  </div>
+  <div class="section-head"><div><p class="eyebrow">PLANIFICACIÓN</p><h2>Ruta por barrio</h2></div><button class="text-button" data-goto="packages">Ver todos →</button></div>
+  <div id="routeList" class="route-list"></div>
 </section>
-<section class="page" id="page-packages">
-  <div class="heading"><div><h1>Paquetes</h1><p>Consulta, registra y organiza paquetes</p></div><button class="primary" data-open="packageModal">+ Registrar</button></div>
-  <div class="panel">
-    <div class="search-row"><div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="field" id="searchPackages" placeholder="Buscar guía, cliente, cédula o dirección"></div><button class="secondary" data-page="import">Importar</button></div>
-    <div class="filters" id="statusFilters"><button class="chip active" data-filter="all">Todos</button><button class="chip" data-filter="Pendiente">Pendientes</button><button class="chip" data-filter="En reparto">En reparto</button><button class="chip" data-filter="Entregado">Entregados</button><button class="chip" data-filter="Novedad">Novedades</button></div>
-  </div>
-  <div class="panel"><div class="package-list" id="packageList"></div></div>
+<section id="packagesView" class="view hidden">
+  <div class="section-head"><div><p class="eyebrow">INVENTARIO</p><h2>Paquetes</h2></div><button class="button secondary" id="exportBtn">↓ Descargar CSV para Excel</button></div>
+  <div class="toolbar"><input id="search" placeholder="Buscar guía, cliente o barrio…"><select id="neighborhoodFilter"><option value="">Todos los barrios</option></select><select id="statusFilter"><option value="">Todos los estados</option><option>Pendiente</option><option>Entregado</option></select><button class="button secondary" id="sortBtn">A–Z por barrio</button></div>
+  <div id="packageList" class="package-list"></div>
+  <p class="hint">Importa un archivo CSV (lo puedes guardar desde Excel) con columnas: guia, cliente, cedula, barrio, direccion, empresa, telefono.</p>
 </section>
-<section class="page" id="page-scan">
-  <div class="heading"><div><h1>Escanear</h1><p>Registrar o consultar un paquete con su código</p></div></div>
-  <div class="panel">
-    <div class="notice">La cámara requiere permiso del navegador y normalmente funciona en HTTPS (por ejemplo, GitHub Pages). También puedes ingresar el código manualmente.</div>
-    <div class="formgroup"><label for="scanCode">Código de guía / QR</label><input id="scanCode" class="field" placeholder="Escanea o escribe el código"></div>
-    <div class="form-actions"><button class="primary" id="scanLookup">Consultar código</button><button class="secondary" id="startCamera">Abrir cámara</button></div>
-    <video id="scanVideo" class="scanvideo" autoplay muted playsinline style="display:none;margin-top:14px"></video>
-    <div id="scanHelp" class="pkg-sub" style="margin-top:10px"></div>
-  </div>
-  <div class="panel"><h2 class="panel-title">¿No tiene código?</h2><p class="pkg-sub">Registra el paquete manualmente o importa una plantilla Excel.</p><div class="form-actions"><button class="primary" data-open="packageModal">Registrar paquete</button><button class="secondary" data-page="import">Importar Excel</button></div></div>
+<section id="deliveriesView" class="view hidden">
+  <div class="section-head"><div><p class="eyebrow">COMPROBANTES</p><h2>Entregas recientes</h2></div></div>
+  <div id="deliveryList" class="package-list"></div>
 </section>
-<section class="page" id="page-deliveries">
-  <div class="heading"><div><h1>Entregas</h1><p>Selecciona paquetes para cerrar una entrega</p></div></div>
-  <div class="panel"><div class="notice">Selecciona uno o varios paquetes que correspondan al mismo destinatario. Al confirmar se guardará el nombre, cédula, firma, fecha y hora.</div><div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="deliverySearch" class="field" placeholder="Buscar paquetes pendientes"></div><div class="filters"><button class="chip active" id="selectAll">Seleccionar todos visibles</button><button class="chip" id="clearSelected">Limpiar selección</button></div></div>
-  <div class="panel"><div class="package-list" id="deliveryList"></div><div class="form-actions"><button class="primary" id="openDelivery" disabled>Completar entrega (<span id="selectedCount">0</span>)</button></div></div>
-</section>
-<section class="page" id="page-history">
-  <div class="heading"><div><h1>Historial</h1><p>Entregas cerradas y paquetes con novedades</p></div><button class="secondary" id="exportHistory">Descargar Excel/CSV</button></div>
-  <div class="panel"><div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="historySearch" class="field" placeholder="Buscar en historial"></div></div>
-  <div class="panel"><div class="tablewrap"><table><thead><tr><th>Guía</th><th>Destinatario</th><th>Estado</th><th>Fecha</th><th>Detalle</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
-</section>
-<section class="page" id="page-profile">
-  <div class="heading"><div><h1>Perfil y respaldo</h1><p>Datos de la aplicación en este dispositivo</p></div></div>
-  <div class="panel"><h2 class="panel-title">Respaldo de datos</h2><p class="pkg-sub">Exporta los paquetes y cierres en un archivo JSON para guardarlos o transferirlos a otro dispositivo. La información local no se sincroniza automáticamente entre celulares.</p><div class="form-actions"><button class="primary" id="exportJson">Descargar respaldo JSON</button><label class="secondary" style="cursor:pointer">Restaurar respaldo<input id="restoreJson" type="file" accept=".json,application/json" hidden></label><button class="secondary" data-page="import">Importar paquetes Excel/CSV</button></div></div>
-  <div class="panel"><h2 class="panel-title">Plantilla de importación</h2><p class="pkg-sub">Descarga un CSV de ejemplo con los encabezados recomendados.</p><button class="secondary" id="downloadTemplate">Descargar plantilla CSV</button></div>
-  <div class="panel"><h2 class="panel-title">Empresa</h2><p><strong>NPL LOGÍSTICA S.A.S.</strong><br><span class="pkg-sub">Llevando felicidad</span></p><p class="pkg-sub">Versión inicial local. Para acceso multiusuario y sincronización en la nube se debe conectar una base de datos y autenticación.</p></div>
-</section>
-<section class="page" id="page-import">
-  <div class="heading"><div><h1>Importar paquetes</h1><p>Carga una plantilla Excel o archivo CSV</p></div><button class="secondary" data-page="packages">Volver</button></div>
-  <div class="panel">
-    <div class="dropzone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><p><strong>Selecciona tu archivo</strong><br>Excel (.xlsx, .xls) o CSV (.csv)</p><label class="primary" style="display:inline-flex">Elegir archivo<input id="excelFile" type="file" accept=".xlsx,.xls,.csv,text/csv" hidden></label></div>
-    <p class="pkg-sub" style="margin-top:14px">Encabezados sugeridos: <code>guia, nombre, apellido, cedula, telefono, direccion, ciudad, descripcion, observaciones</code>. Las columnas desconocidas se ignoran. Excel se procesa en el navegador con SheetJS.</p>
-    <div id="importResult" class="notice" style="display:none;margin-top:14px"></div>
-    <div class="form-actions"><button class="secondary" id="downloadTemplate2">Descargar plantilla CSV</button><button class="secondary" data-page="packages">Ir a paquetes</button></div>
-  </div>
-</section>
-<div class="footer-note">NPL LOGÍSTICA S.A.S. · Llevando felicidad</div>
 </main>
-<nav class="bottomnav" aria-label="Navegación principal">
-<button class="navitem active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg>Inicio</button>
-<button class="navitem" data-page="packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9"/></svg>Paquetes</button>
-<button class="navitem" data-page="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 7h2v2H7zM15 7h2v2h-2zM7 15h2v2H7zM12 7v10m3-2h2v2h-2z"/></svg>Escanear</button>
-<button class="navitem" data-page="deliveries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>Entregas</button>
-<button class="navitem" data-page="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>Historial</button>
-</nav>
 </div>
-
-<div class="modal" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="packageModalTitle"><div class="modal-card">
-<div class="modal-head"><h2 id="packageModalTitle">Registrar paquete</h2><button class="close" data-close="packageModal" aria-label="Cerrar">×</button></div>
-<form id="packageForm"><div class="formgrid">
-<div class="formgroup"><label for="pGuide">Número de guía *</label><input class="field" id="pGuide" required></div>
-<div class="formgroup"><label for="pStatus">Estado</label><select class="field" id="pStatus"><option>Pendiente</option><option>En reparto</option><option>Novedad</option></option></select></div>
-<div class="formgroup"><label for="pName">Nombre</label><input class="field" id="pName"></div><div class="formgroup"><label for="pLast">Apellido</label><input class="field" id="pLast"></div>
-<div class="formgroup"><label for="pId">Cédula / documento</label><input class="field" id="pId" inputmode="numeric"></div><div class="formgroup"><label for="pPhone">Teléfono</label><input class="field" id="pPhone" inputmode="tel"></div>
-<div class="formgroup full"><label for="pAddress">Dirección</label><input class="field" id="pAddress"></div><div class="formgroup"><label for="pCity">Ciudad</label><input class="field" id="pCity"></div><div class="formgroup"><label for="pDescription">Descripción</label><input class="field" id="pDescription"></div>
-<div class="formgroup full"><label for="pNotes">Observaciones</label><textarea class="field" id="pNotes" rows="2"></textarea></div>
-</div><div class="form-actions"><button class="primary" type="submit">Guardar paquete</button><button class="secondary" type="button" data-close="packageModal">Cancelar</button></div></form>
-</div></div>
-
-<div class="modal" id="deliveryModal" role="dialog" aria-modal="true" aria-labelledby="deliveryTitle"><div class="modal-card">
-<div class="modal-head"><h2 id="deliveryTitle">Cerrar entrega</h2><button class="close" data-close="deliveryModal">×</button></div>
-<div id="deliveryGuides" class="notice"></div>
-<form id="deliveryForm"><div class="formgrid">
-<div class="formgroup"><label for="dName">Nombre de quien recibe *</label><input class="field" id="dName" autocomplete="off" required></div><div class="formgroup"><label for="dLast">Apellido de quien recibe *</label><input class="field" id="dLast" autocomplete="off" required></div>
-<div class="formgroup full"><label for="dId">Número de documento de quien recibe *</label><input class="field" id="dId" autocomplete="off" required inputmode="numeric"></div>
-<div class="formgroup"><label for="dPhone">Teléfono</label><input class="field" id="dPhone" inputmode="tel"></div><div class="formgroup"><label for="dAddress">Dirección</label><input class="field" id="dAddress"></div>
-<div class="formgroup full"><label for="dNotes">Observaciones / novedades</label><textarea class="field" id="dNotes" rows="2" placeholder="Opcional"></textarea></div>
-<div class="formgroup full"><label>Firma de quien recibe *</label><canvas id="signature" class="signature" aria-label="Área para firmar"></canvas><div class="sig-actions"><span>Firma con el dedo o mouse</span><button class="small-btn" type="button" id="clearSignature">Limpiar firma</button></div></div>
-</div><div class="form-actions"><button class="primary" type="submit">Confirmar entrega</button><button class="secondary" type="button" data-close="deliveryModal">Cancelar</button></div></form>
-</div></div>
-
-<div class="modal" id="detailModal" role="dialog" aria-modal="true"><div class="modal-card"><div class="modal-head"><h2>Detalle del paquete</h2><button class="close" data-close="detailModal">×</button></div><div id="detailContent"></div><div class="form-actions"><button class="secondary" data-close="detailModal">Cerrar</button></div></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<div id="registerModal" class="modal hidden"><form id="registerForm" class="dialog">
+  <div class="dialog-top"><div><p class="eyebrow">PRIMER INGRESO</p><h2>Registra tu perfil</h2><p>Así queda identificado quién gestiona la paquetería.</p></div><span class="dialog-icon">✦</span></div>
+  <label>Cédula<input name="cedula" required inputmode="numeric" placeholder="Número de documento"></label>
+  <label>Nombre y apellido<input name="name" required placeholder="Tu nombre completo"></label>
+  <label>Cargo<select name="role" required><option value="">Selecciona un cargo</option><option>Administrador</option><option>Repartidor</option></select></label>
+  <button class="button primary full">Entrar a Ruta Clara →</button>
+</form></div>
+<div id="packageModal" class="modal hidden"><form id="packageForm" class="dialog">
+  <div class="dialog-top"><div><p class="eyebrow">NUEVO REGISTRO</p><h2>Agregar paquete</h2><p>Completa los datos para sumarlo a la ruta.</p></div><button type="button" class="close" data-close>×</button></div>
+  <div class="form-grid">
+    <label>Guía o ID<input name="guide" required placeholder="Ej. ML123456"></label>
+    <label>Empresa<select name="company"><option>Mercado Libre</option><option>Pasarex</option><option>Otra empresa aliada</option></select></label>
+    <label>Cliente<input name="client" required></label><label>Cédula<input name="cedula"></label>
+    <label>Barrio<input name="neighborhood" required></label><label>Dirección<input name="address" required></label><label>Teléfono<input name="phone"></label>
+  </div>
+  <div class="notice">Mercado Libre requiere 2 fotos de entrega. Pasarex y otras empresas aliadas requieren 1 foto.</div>
+  <button class="button primary full">Guardar paquete</button>
+</form></div>
+<div id="deliveryModal" class="modal hidden"><form id="deliveryForm" class="dialog">
+  <div class="dialog-top"><div><p class="eyebrow">CIERRE DE ENTREGA</p><h2>Registrar evidencia</h2><p id="deliveryInfo"></p></div><button type="button" class="close" data-close>×</button></div>
+  <div id="photoFields"></div>
+  <div class="notice">La evidencia se prepara como comprobante imprimible. En el diálogo de impresión puedes elegir “Guardar como PDF”.</div>
+  <button class="button primary full">Guardar y generar comprobante</button>
+</form></div>
+<div id="toast" class="toast"></div>
 <script>
-(()=>{"use strict";
-const KEY="npl_logistica_packages_v1";
-let packages=load(),filter="all",selected=new Set(),cameraStream=null,scanner=null,signatureReady=false;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(packages));render()}
-function id(){return "npl-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function dateText(v){if(!v)return "—";const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"})}
-function statusClass(s){return s==="Entregado"?"delivered":s==="En reparto"?"delivery":s==="Novedad"?"issue":"pending"}
-function fullName(p){return [p.name,p.last].filter(Boolean).join(" ")||"Destinatario sin nombre"}
-function svgEye(){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'}
-function packageHTML(p,check=false){return `<article class="package">${check?`<input class="check delivery-check" type="checkbox" data-id="${esc(p.id)}" ${selected.has(p.id)?"checked":""} aria-label="Seleccionar ${esc(p.guide)}">`:""}<div><div class="pkg-title">${esc(p.guide||"Sin guía")}</div><div class="pkg-sub">${esc(fullName(p))}${p.idNumber?" · CC "+esc(p.idNumber):""}</div><div class="pkg-address">${esc(p.address||"Dirección no registrada")}${p.city?" · "+esc(p.city):""}</div><div class="pkg-meta"><span class="badge ${statusClass(p.status)}">${esc(p.status||"Pendiente")}</span>${p.description?`<span class="badge">${esc(p.description)}</span>`:""}${p.issue?`<span class="badge issue">${esc(p.issue)}</span>`:""}</div></div><div class="pkg-actions"><button class="small-btn" data-detail="${esc(p.id)}" title="Ver detalle">${svgEye()}</button>${p.status!=="Entregado"?`<button class="small-btn" data-deliver="${esc(p.id)}">Entregar</button>`:""}<button class="small-btn" data-delete-package="${esc(p.id)}" title="Eliminar paquete" aria-label="Eliminar paquete" style="background:#fff0ee;color:#b23b2d">Eliminar</button></div></article>`}
-function filtered(query="",st="all"){query=query.trim().toLowerCase();return packages.filter(p=>(st==="all"||p.status===st)&&(!query||[p.guide,p.name,p.last,p.idNumber,p.phone,p.address,p.city,p.description].join(" ").toLowerCase().includes(query)))}
-function render(){const pending=packages.filter(p=>p.status==="Pendiente"||!p.status).length; $("statTotal").textContent=packages.length;$("statPending").textContent=pending;$("statDelivery").textContent=packages.filter(p=>p.status==="En reparto").length;$("statDelivered").textContent=packages.filter(p=>p.status==="Entregado").length;
-$("recentList").innerHTML=packages.slice().sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||"")).slice(0,5).map(p=>packageHTML(p)).join("")||empty("No hay paquetes registrados.");
-$("packageList").innerHTML=filtered($("searchPackages").value,filter).map(p=>packageHTML(p)).join("")||empty("No se encontraron paquetes.");
-$("deliveryList").innerHTML=filtered($("deliverySearch").value,"all").filter(p=>p.status!=="Entregado").map(p=>packageHTML(p,true)).join("")||empty("No hay paquetes pendientes de entrega.");
-$("selectedCount").textContent=selected.size;$("openDelivery").disabled=selected.size===0;
-const hist=packages.filter(p=>p.status==="Entregado"||p.issue||p.status==="Novedad").sort((a,b)=>(b.deliveredAt||b.updatedAt||"").localeCompare(a.deliveredAt||a.updatedAt||""));const q=$("historySearch").value.toLowerCase();
-$("historyTable").innerHTML=hist.filter(p=>[p.guide,fullName(p),p.idNumber,p.status,p.notes,p.issue].join(" ").toLowerCase().includes(q)).map(p=>`<tr><td><strong>${esc(p.guide)}</strong></td><td>${esc(fullName(p))}<br><span class="pkg-sub">${esc(p.idNumber||"")}</span></td><td><span class="badge ${statusClass(p.status)}">${esc(p.status)}</span></td><td>${dateText(p.deliveredAt||p.updatedAt)}</td><td><button class="small-btn" data-detail="${esc(p.id)}">Ver</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">Sin registros en el historial.</td></tr>';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='ruta-clara-v1';
+let user=JSON.parse(localStorage.getItem(KEY+'.user')||'null');
+let packages=JSON.parse(localStorage.getItem(KEY+'.packages')||'[]');
+let sortAZ=false,currentGuide='';
+const save=()=>localStorage.setItem(KEY+'.packages',JSON.stringify(packages));
+
+function toast(msg){
+  let t=$('#toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
 }
-function empty(msg){return `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8"/></svg><div>${esc(msg)}</div></div>`}
-function page(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.page===name));if(name==="packages")render();if(name==="deliveries")render();window.scrollTo({top:0,behavior:"smooth"})}
-function openModal(name){$(name).classList.add("open");if(name==="deliveryModal")setupSignature()}
-function closeModal(name){$(name).classList.remove("open")}
-function get(id){return packages.find(p=>p.id===id)}
-function packageForm(e){e.preventDefault();const guide=$("pGuide").value.trim();if(!guide)return;const existing=packages.find(p=>p.guide.toLowerCase()===guide.toLowerCase());if(existing){toast("Ya existe un paquete con esa guía.");return}packages.unshift({id:id(),guide,name:$("pName").value.trim(),last:$("pLast").value.trim(),idNumber:$("pId").value.trim(),phone:$("pPhone").value.trim(),address:$("pAddress").value.trim(),city:$("pCity").value.trim(),description:$("pDescription").value.trim(),notes:$("pNotes").value.trim(),status:$("pStatus").value,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});$("packageForm").reset();closeModal("packageModal");save();toast("Paquete registrado correctamente.")}
-function detail(id){const p=get(id);if(!p)return;$("detailContent").innerHTML=`<div class="notice"><strong>${esc(p.guide)}</strong> · <span class="badge ${statusClass(p.status)}">${esc(p.status)}</span></div><div class="formgrid">${[["Destinatario",fullName(p)],["Documento",p.idNumber],["Teléfono",p.phone],["Dirección",[p.address,p.city].filter(Boolean).join(", ")],["Descripción",p.description],["Observaciones",p.notes],["Registrado",dateText(p.createdAt)],["Entregado",dateText(p.deliveredAt)],["Recibió",p.receiver],["Firma",p.signature?"Registrada":"No registrada"]].map(([a,b])=>`<div class="formgroup"><label>${esc(a)}</label><div>${esc(b||"—")}</div></div>`).join("")}</div>${p.signature?`<img src="${p.signature}" alt="Firma del cliente" style="width:100%;max-height:150px;object-fit:contain;border:1px solid #e4eaf2;border-radius:10px;margin-top:12px">`:""}<div class="form-actions">${p.status!=="Entregado"?`<button class="primary" data-deliver="${esc(p.id)}">Cerrar entrega</button>`:""}<button class="secondary" data-whatsapp="${esc(p.id)}">Compartir cierre por WhatsApp</button>${p.status!=="Entregado"?`<button class="danger" data-issue="${esc(p.id)}">Registrar novedad</button>`:""}</div>`;openModal("detailModal")}
-function beginDelivery(ids){const chosen=ids.map(get).filter(Boolean);if(!chosen.length)return;$("deliveryGuides").textContent="Paquetes: "+chosen.map(p=>p.guide).join(", ")+". Ingresa los datos de la persona que recibe físicamente el paquete.";$("deliveryForm").reset();$("dName").value="";$("dLast").value="";$("dId").value="";$("dPhone").value="";$("dAddress").value="";$("dNotes").value="";openModal("deliveryModal");}
-function setupSignature(){const c=$("signature"),ctx=c.getContext("2d");const rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,rect.width*dpr);c.height=Math.max(1,rect.height*dpr);ctx.scale(dpr,dpr);ctx.lineWidth=2.2;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#0e2b63";let drawing=false,drawn=false,last=null;
-const point=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-c.onpointerdown=e=>{drawing=true;drawn=true;last=point(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drawing)return;const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p};c.onpointerup=c.onpointercancel=()=>{drawing=false;last=null};signatureReady=()=>drawn;}
-function clearSig(){const c=$("signature"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);signatureReady=()=>false}
-function confirmDelivery(e){e.preventDefault();if(!$("dName").value.trim()||!$("dLast").value.trim()||!$("dId").value.trim()){toast("Completa nombre, apellido y documento de quien recibe.");return}if(!signatureReady||!signatureReady()){toast("Solicita la firma de quien recibe antes de confirmar.");return}const ids=[...selected];if(!ids.length){toast("No hay paquetes seleccionados.");return}const signature=$("signature").toDataURL("image/png"),now=new Date().toISOString(),receiver=$("dName").value.trim()+" "+$("dLast").value.trim();for(const id of ids){const p=get(id);if(!p)continue;p.status="Entregado";p.receiver=receiver.trim();p.receiverId=$("dId").value.trim();p.receiverPhone=$("dPhone").value.trim();p.deliveryAddress=$("dAddress").value.trim();p.deliveryNotes=$("dNotes").value.trim();p.signature=signature;p.deliveredAt=now;p.updatedAt=now;p.issue=p.deliveryNotes?"Entrega con observación":""}selected.clear();closeModal("deliveryModal");save();toast("Entrega cerrada y guardada.");}
-function shareWhatsApp(id){const p=get(id);if(!p)return;const text=`NPL LOGÍSTICA S.A.S. — REPORTE DE ENTREGA\nFecha: ${dateText(p.deliveredAt)}\nGuía: ${p.guide}\nDestinatario: ${p.receiver||fullName(p)}\nCédula: ${p.receiverId||p.idNumber||"—"}\nDirección: ${p.deliveryAddress||p.address||"—"}\nEstado: ${p.status}\nFirma: ${p.signature?"Registrada en la aplicación":"No registrada"}\nObservaciones: ${p.deliveryNotes||p.notes||"Sin novedades"}`;window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");}
-function markIssue(id){const p=get(id);if(!p)return;const issue=prompt("Describe la novedad del paquete:",p.notes||"");if(issue===null)return;p.status="Novedad";p.issue=issue.trim();p.notes=issue.trim();p.updatedAt=new Date().toISOString();save();toast("Novedad guardada.");}
-function deletePackage(id){const p=get(id);if(!p)return;if(!confirm(`¿Seguro que deseas eliminar el paquete ${p.guide||"sin guía"}? Esta acción no se puede deshacer.`))return;packages=packages.filter(x=>x.id!==id);selected.delete(id);save();if($("detailModal").classList.contains("open"))closeModal("detailModal");toast("Paquete eliminado correctamente.")}
-function exportCSV(rows=packages,filename="npl-paquetes.csv"){const cols=["guia","nombre","apellido","cedula","telefono","direccion","ciudad","descripcion","observaciones","estado","fecha_registro","fecha_entrega","recibio","cedula_receptor","observaciones_entrega"];const values=rows.map(p=>[p.guide,p.name,p.last,p.idNumber,p.phone,p.address,p.city,p.description,p.notes,p.status,p.createdAt,p.deliveredAt,p.receiver,p.receiverId,p.deliveryNotes]);const csv=[cols,...values].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");download(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),filename)}
-function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function exportJSON(){download(new Blob([JSON.stringify({app:"NPL Logística",version:1,exportedAt:new Date().toISOString(),packages},null,2)],{type:"application/json"}),"npl-respaldo.json")}
-function template(){const head="guia,nombre,apellido,cedula,telefono,direccion,ciudad,descripcion,observaciones\r\n";download(new Blob(["\ufeff"+head],{type:"text/csv;charset=utf-8"}),"plantilla-npl-paquetes.csv")}
-function normalizeRow(row){const obj={};for(const [k,v] of Object.entries(row)){const key=String(k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");obj[key]=v}const pick=(...keys)=>{for(const k of keys){if(obj[k]!==undefined&&obj[k]!==null&&String(obj[k]).trim()!=="")return String(obj[k]).trim()}return""};return{guide:pick("guia","numeroguia","tracking","trackingnumber","codigo","codigopaquete","shipment"),name:pick("nombre","nombres","cliente","destinatario","firstName"),last:pick("apellido","apellidos","lastName"),idNumber:pick("cedula","documento","identificacion","document"),phone:pick("telefono","celular","phone"),address:pick("direccion","address"),city:pick("ciudad","municipio","city"),description:pick("descripcion","producto","contenido","description"),notes:pick("observaciones","nota","notes")}}
-async function importFile(file){if(!file)return;try{let rows;if(file.name.toLowerCase().endsWith(".csv")){const text=await file.text();rows=parseCSV(text)}else{if(!window.XLSX)throw Error("No se pudo cargar el lector Excel. Revisa la conexión e intenta CSV.");const data=await file.arrayBuffer(),wb=XLSX.read(data,{type:"array"});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}let added=0,skipped=0;for(const row of rows){const p=normalizeRow(row);if(!p.guide||packages.some(x=>x.guide.toLowerCase()===p.guide.toLowerCase())){skipped++;continue}packages.unshift({...p,id:id(),status:"Pendiente",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});added++}save();const result=$("importResult");result.style.display="block";result.textContent=`Importación finalizada: ${added} paquetes agregados, ${skipped} filas omitidas (sin guía o duplicadas).`;toast("Importación completada.");}catch(err){$("importResult").style.display="block";$("importResult").textContent="No se pudo importar: "+err.message}}
-function parseCSV(text){const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];const parse=line=>{let a=[],v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){a.push(v);v=""}else v+=c}a.push(v);return a};const headers=parse(lines[0]);return lines.slice(1).map(line=>{const vals=parse(line),o={};headers.forEach((h,i)=>o[h]=vals[i]||"");return o})}
-async function lookupCode(){const code=$("scanCode").value.trim();if(!code)return toast("Escribe o escanea un código.");const p=packages.find(x=>x.guide.toLowerCase()===code.toLowerCase());if(p){detail(p.id);$("scanHelp").textContent="Paquete encontrado.";return} $("pGuide").value=code;openModal("packageModal");$("scanHelp").textContent="Código no registrado. Completa los datos para crear el paquete."}
-async function startCamera(){if(!("BarcodeDetector"in window)){toast("Este navegador no incluye lector QR integrado. Usa entrada manual o un lector compatible.");return}try{stopCamera();cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});const video=$("scanVideo");video.style.display="block";video.srcObject=cameraStream;await video.play();scanner=new BarcodeDetector({formats:["qr_code","code_128","code_39","ean_13","ean_8","upc_a","upc_e"]});$("scanHelp").textContent="Apunta la cámara al código. Mantén el código dentro del cuadro.";const scan=async()=>{if(!cameraStream)return;try{const codes=await scanner.detect(video);if(codes.length){$("scanCode").value=codes[0].rawValue;stopCamera();lookupCode();return}}catch{}requestAnimationFrame(scan)};scan()}catch(e){toast("No se pudo abrir la cámara. Verifica permisos y HTTPS.")}}
-function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$("scanVideo").style.display="none";$("scanVideo").srcObject=null}
-document.addEventListener("click",e=>{const n=e.target.closest("[data-page]");if(n){page(n.dataset.page);return}const o=e.target.closest("[data-open]");if(o){openModal(o.dataset.open);return}const c=e.target.closest("[data-close]");if(c){closeModal(c.dataset.close);return}const d=e.target.closest("[data-detail]");if(d){detail(d.dataset.detail);return}const deliver=e.target.closest("[data-deliver]");if(deliver){selected.clear();selected.add(deliver.dataset.deliver);beginDelivery([...selected]);return}const w=e.target.closest("[data-whatsapp]");if(w){shareWhatsApp(w.dataset.whatsapp);return}const issue=e.target.closest("[data-issue]");if(issue){markIssue(issue.dataset.issue);return}const del=e.target.closest("[data-delete-package]");if(del){deletePackage(del.dataset.deletePackage);return}});
-document.addEventListener("change",e=>{if(e.target.matches(".delivery-check")){if(e.target.checked)selected.add(e.target.dataset.id);else selected.delete(e.target.dataset.id);render()}});
-$("packageForm").addEventListener("submit",packageForm);$("deliveryForm").addEventListener("submit",confirmDelivery);$("clearSignature").addEventListener("click",clearSig);
-$("searchPackages").addEventListener("input",render);$("deliverySearch").addEventListener("input",render);$("historySearch").addEventListener("input",render);
-$("statusFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll("#statusFilters .chip").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("selectAll").addEventListener("click",()=>{filtered($("deliverySearch").value,"all").filter(p=>p.status!=="Entregado").forEach(p=>selected.add(p.id));render()});$("clearSelected").addEventListener("click",()=>{selected.clear();render()});$("openDelivery").addEventListener("click",()=>beginDelivery([...selected]));
-$("excelFile").addEventListener("change",e=>importFile(e.target.files[0]));$("downloadTemplate").addEventListener("click",template);$("downloadTemplate2").addEventListener("click",template);$("exportTop").addEventListener("click",exportJSON);$("exportJson").addEventListener("click",exportJSON);$("exportHistory").addEventListener("click",()=>exportCSV(packages.filter(p=>p.status==="Entregado"||p.status==="Novedad"),"npl-historial.csv"));$("scanLookup").addEventListener("click",lookupCode);$("startCamera").addEventListener("click",startCamera);
-$("restoreJson").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),arr=Array.isArray(data)?data:data.packages;if(!Array.isArray(arr))throw Error("El respaldo no contiene paquetes.");if(!confirm(`Se importarán ${arr.length} paquetes. Los registros con guía repetida se omitirán. ¿Continuar?`))return;let n=0;arr.forEach(p=>{if(p.guide&&!packages.some(x=>x.guide===p.guide)){packages.push({...p,id:p.id||id()});n++}});save();toast(`${n} paquetes restaurados.`)}catch(err){toast("Respaldo inválido: "+err.message)}e.target.value=""});
-window.addEventListener("resize",()=>{if($("deliveryModal").classList.contains("open"))setupSignature()});
-window.addEventListener("beforeunload",stopCamera);
-render();setTimeout(()=>$("welcome").classList.add("hide"),1900);
-})();
+function esc(s=''){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function init(){
+  setTimeout(()=>{
+    $('#loading').classList.add('hidden');
+    if(!user)$('#registerModal').classList.remove('hidden');
+    else showApp();
+  },950);
+}
+function showApp(){
+  $('#app').classList.remove('hidden');
+  $('#userName').textContent=user.name;
+  $('#userRole').textContent=user.role;
+  $('#avatar').textContent=user.name.split(/\s/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+  render();
+}
+$('#registerForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let d=new FormData(e.currentTarget);
+  user={cedula:d.get('cedula'),name:d.get('name').trim(),role:d.get('role')};
+  localStorage.setItem(KEY+'.user',JSON.stringify(user));
+  $('#registerModal').classList.add('hidden');
+  showApp();
+});
+function go(view){
+  $$('.view').forEach(x=>x.classList.add('hidden'));
+  $('#'+view+'View').classList.remove('hidden');
+  $$('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+  $('#pageTitle').textContent={dashboard:'Resumen',packages:'Paquetes',deliveries:'Entregas'}[view];
+}
+$$('.nav').forEach(b=>b.onclick=()=>go(b.dataset.view));
+$$('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+$('#logout').onclick=()=>{localStorage.removeItem(KEY+'.user');location.reload()};
+
+function render(){
+  let pending=packages.filter(p=>!p.delivered);
+  let done=packages.filter(p=>p.delivered);
+  let groups={};
+  pending.forEach(p=>groups[p.neighborhood||'Sin barrio']=(groups[p.neighborhood||'Sin barrio']||0)+1);
+  $('#statTotal').textContent=packages.length;
+  $('#statPending').textContent=pending.length;
+  $('#statDelivered').textContent=done.length;
+  $('#statNeighborhoods').textContent=Object.keys(groups).length;
+  $('#routeList').innerHTML=Object.keys(groups)
+    .sort((a,b)=>a.localeCompare(b,'es'))
+    .map(n=>`<div class="route-row" data-neighborhood="${esc(n)}">
+      <div class="route-pin">⌖</div>
+      <div class="route-main"><b>${esc(n)}</b><small>${groups[n]} paquete${groups[n]===1?'':'s'} pendiente${groups[n]===1?'':'s'}</small></div>
+      <span class="count">${groups[n]} por entregar</span>
+    </div>`).join('')
+    ||'<div class="empty">Todavía no hay paquetes. Agrega uno o carga un CSV para empezar.</div>';
+  $$('.route-row').forEach(x=>x.onclick=()=>{
+    go('packages');
+    $('#search').value='';
+    $('#neighborhoodFilter').value=x.dataset.neighborhood;
+    renderPackages();
+  });
+  let names=[...new Set(packages.map(p=>p.neighborhood).filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b,'es'));
+  let prev=$('#neighborhoodFilter').value;
+  $('#neighborhoodFilter').innerHTML='<option value="">Todos los barrios</option>'
+    +names.map(n=>`<option>${esc(n)}</option>`).join('');
+  $('#neighborhoodFilter').value=names.includes(prev)?prev:'';
+  renderPackages();
+  renderDeliveries();
+}
+function card(p,delivery=false){
+  return `<div class="package-card">
+    <div class="route-pin">${p.delivered?'✓':'▤'}</div>
+    <div class="package-main"><b class="guide">${esc(p.guide)}</b><small>${esc(p.client)} · ${esc(p.neighborhood)} · ${esc(p.company)}</small></div>
+    <span class="pill ${p.delivered?'done':''}">${p.delivered?'Entregado':'Pendiente'}</span>
+    ${delivery
+      ?`<button class="small-btn" data-proof="${esc(p.guide)}">Ver comprobante</button>`
+      :`<button class="small-btn" data-deliver="${esc(p.guide)}" ${p.delivered?'disabled':''}>${p.delivered?'Listo':'Registrar entrega'}</button>`}
+  </div>`;
+}
+function renderPackages(){
+  let q=$('#search').value.toLowerCase(),n=$('#neighborhoodFilter').value,s=$('#statusFilter').value;
+  let arr=packages.filter(p=>
+    (!q||[p.guide,p.client,p.neighborhood,p.address].join(' ').toLowerCase().includes(q))
+    &&(!n||p.neighborhood===n)
+    &&(!s||(s==='Entregado')===!!p.delivered)
+  );
+  if(sortAZ)arr.sort((a,b)=>a.neighborhood.localeCompare(b.neighborhood,'es')||a.guide.localeCompare(b.guide,'es'));
+  $('#packageList').innerHTML=arr.map(p=>card(p)).join('')
+    ||'<div class="empty">No encontramos paquetes con esos filtros.</div>';
+  $$('[data-deliver]').forEach(b=>b.onclick=()=>openDelivery(b.dataset.deliver));
+}
+function renderDeliveries(){
+  let arr=packages.filter(p=>p.delivered).sort((a,b)=>b.deliveredAt.localeCompare(a.deliveredAt));
+  $('#deliveryList').innerHTML=arr.map(p=>`<div>${card(p,true)}
+    <div class="hint" style="padding-left:62px">${new Date(p.deliveredAt).toLocaleString('es-CO')} · Evidencia guardada en este dispositivo</div>
+  </div>`).join('')||'<div class="empty">Las entregas cerradas aparecerán aquí.</div>';
+  $$('[data-proof]').forEach(b=>b.onclick=()=>proof(packages.find(p=>p.guide===b.dataset.proof),false));
+}
+$('#addBtn').onclick=()=>$('#packageModal').classList.remove('hidden');
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.add('hidden'));
+$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.add('hidden')});
+
+$('#packageForm').onsubmit=e=>{
+  e.preventDefault();
+  let d=new FormData(e.currentTarget);
+  let p={
+    guide:d.get('guide').trim(),company:d.get('company'),
+    client:d.get('client').trim(),cedula:d.get('cedula').trim(),
+    neighborhood:d.get('neighborhood').trim(),address:d.get('address').trim(),
+    phone:d.get('phone').trim(),delivered:false
+  };
+  if(packages.some(x=>x.guide.toLowerCase()===p.guide.toLowerCase()))
+    return toast('Ya existe un paquete con esa guía.');
+  packages.unshift(p);
+  save();
+  e.currentTarget.reset();
+  $('#packageModal').classList.add('hidden');
+  render();
+  toast('Paquete agregado a la ruta.');
+};
+$('#search').oninput=renderPackages;
+$('#neighborhoodFilter').onchange=renderPackages;
+$('#statusFilter').onchange=renderPackages;
+$('#sortBtn').onclick=()=>{
+  sortAZ=!sortAZ;
+  $('#sortBtn').textContent=sortAZ?'Orden: barrio A–Z':'A–Z por barrio';
+  renderPackages();
+};
+
+function csvParse(text){
+  let rows=[],row=[],v='',quote=false;
+  for(let i=0;i<text.length;i++){
+    let c=text[i];
+    if(c==='"'&&quote&&text[i+1]==='"'){v+='"';i++}
+    else if(c==='"')quote=!quote;
+    else if(c===','&&!quote){row.push(v);v=''}
+    else if((c==='\n'||c==='\r')&&!quote){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(v);
+      if(row.some(x=>x.trim()))rows.push(row);
+      row=[];v='';
+    }else v+=c;
+  }
+  row.push(v);
+  if(row.some(x=>x.trim()))rows.push(row);
+  return rows;
+}
+$('#importFile').onchange=async e=>{
+  let f=e.target.files[0];
+  if(!f)return;
+  try{
+    let rows=csvParse(await f.text());
+    if(rows.length<2)throw Error('El CSV no tiene filas de datos.');
+    let headers=rows.shift().map(x=>x.trim().toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''));
+    let aliases={
+      guide:['guia','id','numeroguia'],client:['cliente','nombre'],
+      cedula:['cedula','documento'],neighborhood:['barrio'],
+      address:['direccion'],company:['empresa','transportadora'],
+      phone:['telefono','celular']
+    };
+    let idx={};
+    for(let k in aliases)idx[k]=headers.findIndex(h=>aliases[k].includes(h));
+    if(idx.guide<0)throw Error('Falta la columna guia.');
+    let added=0;
+    for(let r of rows){
+      let p={
+        guide:(r[idx.guide]||'').trim(),
+        client:idx.client>=0?(r[idx.client]||'').trim():'',
+        cedula:idx.cedula>=0?(r[idx.cedula]||'').trim():'',
+        neighborhood:idx.neighborhood>=0?(r[idx.neighborhood]||'').trim():'Sin barrio',
+        address:idx.address>=0?(r[idx.address]||'').trim():'',
+        company:idx.company>=0?(r[idx.company]||'').trim():'Otra empresa aliada',
+        phone:idx.phone>=0?(r[idx.phone]||'').trim():'',
+        delivered:false
+      };
+      if(p.guide&&!packages.some(x=>x.guide.toLowerCase()===p.guide.toLowerCase())){
+        packages.unshift(p);added++;
+      }
+    }
+    save();render();
+    toast(`${added} paquete${added===1?'':'s'} cargado${added===1?'':'s'}.`);
+  }catch(err){toast(err.message||'No se pudo leer el CSV.')}
+  e.target.value='';
+};
+function csvCell(x){return '"'+String(x??'').replace(/"/g,'""')+'"'}
+$('#exportBtn').onclick=()=>{
+  let headers=['guia','cliente','cedula','barrio','direccion','empresa','telefono','estado','fecha_entrega'];
+  let lines=[headers,...packages.map(p=>[
+    p.guide,p.client,p.cedula,p.neighborhood,p.address,p.company,p.phone,
+    p.delivered?'Entregado':'Pendiente',p.deliveredAt||''
+  ])].map(r=>r.map(csvCell).join(',')).join('\r\n');
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+lines],{type:'text/csv;charset=utf-8'}));
+  a.download='paqueteria.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+function openDelivery(guide){
+  currentGuide=guide;
+  let p=packages.find(x=>x.guide===guide);
+  let count=/mercado\s*libre/i.test(p.company)?2:1;
+  $('#deliveryInfo').textContent=`Guía ${p.guide} · ${p.client} · ${p.neighborhood}`;
+  $('#photoFields').innerHTML=Array.from({length:count},(_,i)=>`
+    <div class="photo-field">
+      <label>${count===2?(i===0?'Foto 1 · Paquete y cédula':'Foto 2 · Fachada o dirección'):'Foto de evidencia de entrega'}
+      <input type="file" accept="image/*" capture="environment" data-photo="${i}" required></label>
+      <div data-preview="${i}"></div>
+    </div>`).join('');
+  $$('[data-photo]').forEach(inp=>inp.onchange=()=>{
+    let f=inp.files[0];
+    if(!f)return;
+    let r=new FileReader();
+    r.onload=()=>{$(`[data-preview="${inp.dataset.photo}"]`).innerHTML=`<img src="${r.result}" alt="Vista previa de evidencia">`;inp.dataset.data=r.result};
+    r.readAsDataURL(f);
+  });
+  $('#deliveryModal').classList.remove('hidden');
+}
+$('#deliveryForm').onsubmit=e=>{
+  e.preventDefault();
+  let fields=$$('[data-photo]');
+  if(fields.some(f=>!f.dataset.data))return toast('Selecciona todas las fotos requeridas.');
+  let p=packages.find(x=>x.guide===currentGuide);
+  p.photos=fields.map(f=>f.dataset.data);
+  p.deliveredAt=new Date().toISOString();
+  p.delivered=true;
+  save();
+  $('#deliveryModal').classList.add('hidden');
+  render();
+  proof(p,true);
+};
+function proof(p,download){
+  let when=new Date(p.deliveredAt).toLocaleString('es-CO',{dateStyle:'long',timeStyle:'short'});
+  let imgs=(p.photos||[]).map((x,i)=>`<figure><img src="${x}"><figcaption>${p.photos.length===2?(i===0?'Paquete y cédula':'Fachada o dirección'):'Evidencia de entrega'}</figcaption></figure>`).join('');
+  let w=window.open('','_blank');
+  if(!w){toast('Permite ventanas emergentes para crear el comprobante.');return}
+  let wa='https://wa.me/?text='+encodeURIComponent('Guía: '+p.guide);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(p.guide)}</title>
+  <style>
+  body{font:15px Arial;color:#17324d;margin:28px}h1{margin-bottom:3px}small{color:#567}
+  section{display:flex;gap:18px;flex-wrap:wrap}figure{margin:18px 0;flex:1 1 42%;min-width:260px}
+  img{width:100%;max-height:68vh;object-fit:contain;border:1px solid #ccd5db}
+  figcaption{padding:7px 0;color:#526}.actions{display:flex;gap:10px;margin:18px 0}
+  button,a{padding:10px 14px;background:#0f9b8e;color:white;border:0;border-radius:6px;text-decoration:none;font-weight:bold;cursor:pointer}
+  </style></head><body>
+  <h1>Comprobante de entrega</h1>
+  <small>Guía: ${esc(p.guide)} · ${esc(p.client)} · ${esc(p.neighborhood)}</small>
+  <p>Fecha y hora: ${esc(when)}</p>
+  <div class="actions"><button onclick="print()">Guardar como PDF / Imprimir</button><a href="${wa}" target="_blank">Abrir WhatsApp con guía</a></div>
+  <p>En WhatsApp, adjunta el PDF guardado. El texto de la guía ya estará preparado.</p>
+  <section>${imgs}</section></body></html>`);
+  w.document.close();
+  if(download)setTimeout(()=>w.print(),700);
+}
+init();
 </script>
 </body>
 </html>
